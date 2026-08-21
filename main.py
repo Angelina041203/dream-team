@@ -62,7 +62,7 @@ async def index():
 def open_browser():
     webbrowser.open(f"http://{HOST}:{PORT}")
 
-
+# 123
 if __name__ == "__main__":
     threading.Timer(1.0, open_browser).start()
     uvicorn.run(app, host=HOST, port=PORT)
