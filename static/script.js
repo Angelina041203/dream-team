@@ -42,17 +42,47 @@ function setupDropzone(dropzoneId, inputId, filenameId) {
 setupDropzone("dropzone1", "file1", "filename1");
 setupDropzone("dropzone2", "file2", "filename2");
 
-function renderParagraphs(container, paragraphs) {
+function renderCell(row, side) {
+    const cell = document.createElement("div");
+    cell.className = `diff-cell diff-cell--${side} diff-row--${row.type}`;
+
+    const segments = row[side];
+
+    if (segments.length === 0) {
+        cell.classList.add("diff-cell--empty");
+        return cell;
+    }
+
+    for (const seg of segments) {
+        if (seg.tag === "equal") {
+            cell.appendChild(document.createTextNode(seg.text));
+        } else {
+            const mark = document.createElement("mark");
+            mark.className = seg.tag === "removed" ? "seg-removed" : "seg-added";
+            mark.textContent = seg.text;
+            cell.appendChild(mark);
+        }
+    }
+
+    return cell;
+}
+
+function renderDiff(container, rows) {
     container.innerHTML = "";
-    if (paragraphs.length === 0) {
-        container.innerHTML = "<p><em>Документ не содержит текста</em></p>";
+
+    if (rows.length === 0) {
+        container.innerHTML = "<p class='diff-empty'><em>Документы не содержат текста</em></p>";
         return;
     }
-    for (const text of paragraphs) {
-        const p = document.createElement("p");
-        p.textContent = text;
-        container.appendChild(p);
+
+    for (const row of rows) {
+        container.appendChild(renderCell(row, "left"));
+        container.appendChild(renderCell(row, "right"));
     }
+}
+
+function renderStats(container, stats) {
+    container.textContent = `Удалено абзацев: ${stats.removed} · Добавлено абзацев: ${stats.added} · Изменено абзацев: ${stats.modified}`;
 }
 
 form.addEventListener("submit", async (e) => {
@@ -90,8 +120,8 @@ form.addEventListener("submit", async (e) => {
 
         document.getElementById("result-title1").textContent = data.file1.name;
         document.getElementById("result-title2").textContent = data.file2.name;
-        renderParagraphs(document.getElementById("result-text1"), data.file1.paragraphs);
-        renderParagraphs(document.getElementById("result-text2"), data.file2.paragraphs);
+        renderDiff(document.getElementById("diff-grid"), data.diff);
+        renderStats(document.getElementById("diff-stats"), data.stats);
 
         resultsEl.classList.remove("hidden");
     } catch (err) {

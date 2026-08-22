@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Загрузка документов</title>
-    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/style.css?v=2">
 </head>
 <body>
     <div class="container">
@@ -32,17 +32,19 @@
         <p id="error" class="error hidden"></p>
 
         <div id="results" class="results hidden">
-            <div class="result-col">
-                <h2 id="result-title1"></h2>
-                <div class="result-text" id="result-text1"></div>
+            <div class="diff-legend">
+                <span class="legend-item"><span class="legend-swatch legend-removed"></span>Удалено в новой версии</span>
+                <span class="legend-item"><span class="legend-swatch legend-added"></span>Добавлено в новой версии</span>
+                <span id="diff-stats" class="diff-stats"></span>
             </div>
-            <div class="result-col">
-                <h2 id="result-title2"></h2>
-                <div class="result-text" id="result-text2"></div>
+            <div class="diff-header">
+                <div id="result-title1" class="diff-title"></div>
+                <div id="result-title2" class="diff-title"></div>
             </div>
+            <div class="diff-grid" id="diff-grid"></div>
         </div>
     </div>
 
-    <script src="/static/script.js"></script>
+    <script src="/static/script.js?v=2"></script>
 </body>
 </html>
