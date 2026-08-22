@@ -42,17 +42,10 @@ function setupDropzone(dropzoneId, inputId, filenameId) {
 setupDropzone("dropzone1", "file1", "filename1");
 setupDropzone("dropzone2", "file2", "filename2");
 
-function renderParagraphs(container, paragraphs) {
-    container.innerHTML = "";
-    if (paragraphs.length === 0) {
-        container.innerHTML = "<p><em>Документ не содержит текста</em></p>";
-        return;
-    }
-    for (const text of paragraphs) {
-        const p = document.createElement("p");
-        p.textContent = text;
-        container.appendChild(p);
-    }
+function renderDiff(container, diffHtml) {
+    container.innerHTML = diffHtml.trim() !== ""
+        ? diffHtml
+        : "<p><em>Документ не содержит текста</em></p>";
 }
 
 form.addEventListener("submit", async (e) => {
@@ -88,10 +81,10 @@ form.addEventListener("submit", async (e) => {
             throw new Error(data.detail || "Ошибка загрузки файлов");
         }
 
-        document.getElementById("result-title1").textContent = data.file1.name;
-        document.getElementById("result-title2").textContent = data.file2.name;
-        renderParagraphs(document.getElementById("result-text1"), data.file1.paragraphs);
-        renderParagraphs(document.getElementById("result-text2"), data.file2.paragraphs);
+        document.getElementById("result-title1").textContent = data.old.name;
+        document.getElementById("result-title2").textContent = data.new.name;
+        renderDiff(document.getElementById("result-text1"), data.old.html);
+        renderDiff(document.getElementById("result-text2"), data.new.html);
 
         resultsEl.classList.remove("hidden");
     } catch (err) {
