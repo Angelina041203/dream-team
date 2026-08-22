@@ -11,9 +11,9 @@ COPY static ./static
 RUN mkdir -p uploads
 
 ENV APP_HOST=0.0.0.0 \
-    APP_PORT=8000 \
+    APP_PORT=6000 \
     PYTHONUNBUFFERED=1
 
-EXPOSE 8000
+EXPOSE 6000
 
 CMD ["python", "main.py"]
