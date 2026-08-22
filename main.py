@@ -121,12 +121,22 @@ async def upload_documents(file1: UploadFile = File(...), file2: UploadFile = Fi
     }
 
 
+@app.middleware("http")
+async def no_cache_static(request, call_next):
+    response = await call_next(request)
+    if request.url.path.startswith("/static/"):
+        response.headers["Cache-Control"] = "no-store"
+    return response
+
+
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 
 @app.get("/")
 async def index():
-    return FileResponse(str(STATIC_DIR / "index.html"))
+    response = FileResponse(str(STATIC_DIR / "index.html"))
+    response.headers["Cache-Control"] = "no-store"
+    return response
 
 
 def open_browser():
