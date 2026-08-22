@@ -1,5 +1,6 @@
 import difflib
 import html
+import os
 import re
 import threading
 import webbrowser
@@ -16,8 +17,8 @@ STATIC_DIR = BASE_DIR / "static"
 UPLOAD_DIR = BASE_DIR / "uploads"
 UPLOAD_DIR.mkdir(exist_ok=True)
 
-HOST = "127.0.0.1"
-PORT = 8000
+HOST = os.environ.get("APP_HOST", "127.0.0.1")
+PORT = int(os.environ.get("APP_PORT", "8000"))
 
 app = FastAPI(title="Docx Compare")
 
@@ -140,9 +141,13 @@ async def index():
 
 
 def open_browser():
-    webbrowser.open(f"http://{HOST}:{PORT}")
+    try:
+        webbrowser.open(f"http://{HOST}:{PORT}")
+    except Exception:
+        pass
 
-# 123
+
 if __name__ == "__main__":
-    threading.Timer(1.0, open_browser).start()
+    if HOST in ("127.0.0.1", "localhost"):
+        threading.Timer(1.0, open_browser).start()
     uvicorn.run(app, host=HOST, port=PORT)
